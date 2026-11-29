@@ -462,12 +462,21 @@ export class Game {
   }
 
   public updateTimeElapsed() {
-    this.timeElapsed = this.clock.update();
+    if (this.settings.noteInterpolation) {
+      this.timeElapsed = this.clock.update();
+    } else {
+      this.timeElapsed = Math.round(this.song.seek() * 1000);
+    }
+
     return this.timeElapsed;
   }
 
   public resetClock(timeElapsed?: number) {
-    this.timeElapsed = this.clock.reset(timeElapsed);
+    if (this.settings.noteInterpolation) {
+      this.timeElapsed = this.clock.reset(timeElapsed);
+    } else {
+      this.timeElapsed = Math.round(timeElapsed ?? this.song.seek() * 1000);
+    }
   }
 
   private playUpdate(isAfterSeek?: boolean) {
@@ -539,7 +548,9 @@ export class Game {
     this.videoEl?.pause();
     this.song.pause();
     this.state = "PAUSE";
-    this.clock.pause();
+    if (this.settings.noteInterpolation) {
+      this.clock.pause();
+    }
   }
 
   public resume() {
