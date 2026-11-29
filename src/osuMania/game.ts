@@ -21,6 +21,7 @@ import type { BitmapText, Graphics, Ticker } from "pixi.js";
 import * as PIXI from "pixi.js";
 import { Application, Container, ResizePlugin, extensions } from "pixi.js";
 import type { Dispatch, SetStateAction } from "react";
+import { SongClock } from "./clock";
 import {
   BASE_ASSETS_URL,
   getAllLaneColors,
@@ -138,6 +139,7 @@ export class Game {
   public countdown: Countdown;
 
   public song: Howl;
+  public clock: SongClock;
   public timeElapsed = 0;
   private delay: number;
 
@@ -268,6 +270,7 @@ export class Game {
       // Seek back to the end so the progress bar stays full
       this.song.seek(this.song.duration());
     });
+    this.clock = new SongClock(this.song);
 
     this.videoEl = videoEl;
     if (videoEl) {
@@ -458,8 +461,19 @@ export class Game {
     this.systems.audio.playedSounds.clear();
   }
 
+  public updateTimeElapsed() {
+    this.timeElapsed = this.clock.update();
+    return this.timeElapsed;
+  }
+
+  public resetClock(timeElapsed?: number) {
+    this.timeElapsed = this.clock.reset(timeElapsed);
+  }
+
   private playUpdate(isAfterSeek?: boolean) {
-    this.timeElapsed = Math.round(this.song.seek() * 1000);
+    if (!isAfterSeek) {
+      this.updateTimeElapsed();
+    }
 
     // Play video if it exists, accounting for audio delay
     if (
@@ -525,6 +539,7 @@ export class Game {
     this.videoEl?.pause();
     this.song.pause();
     this.state = "PAUSE";
+    this.clock.pause();
   }
 
   public resume() {
@@ -558,6 +573,7 @@ export class Game {
 
       this.song.play();
       this.state = "PLAY";
+      this.resetClock();
     }
   }
 
@@ -594,7 +610,7 @@ export class Game {
 
     this.song.seek(time);
 
-    this.timeElapsed = Math.round(time * 1000);
+    this.resetClock(time * 1000);
     if (this.videoEl) {
       this.videoEl.currentTime = time;
     }

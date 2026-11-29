@@ -66,8 +66,8 @@ export class InputSystem {
       return;
     }
 
-    if (!timeElapsed) {
-      this.game.timeElapsed = Math.round(this.game.song.seek() * 1000);
+    if (timeElapsed === undefined) {
+      this.game.updateTimeElapsed();
     }
 
     this.checkLateMisses(timeElapsed ?? this.game.timeElapsed);
@@ -95,8 +95,8 @@ export class InputSystem {
       return;
     }
 
-    if (!timeElapsed) {
-      this.game.timeElapsed = Math.round(this.game.song.seek() * 1000);
+    if (timeElapsed === undefined) {
+      this.game.updateTimeElapsed();
     }
 
     this.checkLateMisses(timeElapsed ?? this.game.timeElapsed);
@@ -219,7 +219,8 @@ export class InputSystem {
       if (this.game.videoEl) {
         this.game.videoEl.currentTime = time;
       }
-      this.game.song.seek(this.game.startTime / 1000 - 1);
+      this.game.song.seek(time);
+      this.game.resetClock(time * 1000);
       return;
     }
 
