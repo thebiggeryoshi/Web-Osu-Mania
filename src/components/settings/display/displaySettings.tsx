@@ -501,21 +501,6 @@ const DisplaySettings = ({ title, searchQuery }: SettingsSectionProps) => {
             />
           ),
         },
-        {
-          label: "Note Interpolation",
-          render: ({ label }) => (
-            <SwitchInput
-              label={label}
-              settingPath="noteInterpolation"
-              onCheckedChange={(checked) =>
-                setSettings((draft) => {
-                  draft.noteInterpolation = checked;
-                })
-              }
-              description="Makes the notes visually smoother when they fall. This effect is less noticeable the higher your refresh rate is."
-            />
-          ),
-        },
       ]}
       searchQuery={searchQuery}
     />

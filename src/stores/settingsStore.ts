@@ -317,7 +317,7 @@ export const defaultSettings: Settings = {
   hitPositionOffset: 130,
   noteOffset: 0,
   noteScale: 0.9,
-  noteInterpolation: true,
+  noteInterpolation: false,
   beatmapProvider: "Mino (catboy.best)",
   customBeatmapProvider: "",
   audioPreviewProvider: "Official osu!",
