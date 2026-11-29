@@ -63,3 +63,4 @@ TRUST_CF_CONNECTING_IP=true # Set to false if not behind Cloudflare
 This project is not affiliated with or endorsed by osu! or its creators. All assets, including images, sounds, and any other copyrighted materials, are the property of their respective owners. The use of these assets in this project is intended for non-commercial, educational, or personal use only.
 
 By using the site, you agree to comply with the terms and conditions set forth by the original content creators.
+
