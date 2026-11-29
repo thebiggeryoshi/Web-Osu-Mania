@@ -144,6 +144,25 @@ const SkinSettings = ({ title, searchQuery }: SettingsSectionProps) => {
           ),
         },
         {
+          label: "Hold Body Width",
+          searchTags: ["LN", "Long Note", "Hold Note", "Thickness"],
+          render: ({ label }) => (
+            <SliderInput
+              label={label}
+              settingPath="skin.holdBodyWidth"
+              tooltip={(holdBodyWidth) => `${Math.round(holdBodyWidth * 100)}%`}
+              onValueChange={([holdBodyWidth]) =>
+                setSettings((draft) => {
+                  draft.skin.holdBodyWidth = holdBodyWidth;
+                })
+              }
+              min={0.1}
+              max={1}
+              step={0.01}
+            />
+          ),
+        },
+        {
           label: "Color",
           searchTags: [
             "Simple",

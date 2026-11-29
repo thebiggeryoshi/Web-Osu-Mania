@@ -13,7 +13,8 @@ export class ArrowHold extends Hold {
     const bodyWidth =
       this.game.scaledColumnWidth *
       this.game.settings.noteScale *
-      (game.settings.style === "arrows" ? 0.6 : 0.85);
+      (game.settings.style === "arrows" ? 0.6 : 0.85) *
+      this.game.settings.skin.holdBodyWidth;
 
     this.body = Sprite.from(Texture.WHITE);
     this.body.width = bodyWidth;
