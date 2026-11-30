@@ -13,7 +13,10 @@ export class DiamondHold extends Hold {
     super(game, holdData);
 
     const bodyWidth =
-      this.game.scaledColumnWidth * this.game.settings.noteScale * 0.6;
+      this.game.scaledColumnWidth *
+      this.game.settings.noteScale *
+      0.6 *
+      this.game.settings.skin.holdBodyWidth;
 
     this.body = Sprite.from(Texture.WHITE);
     this.body.width = bodyWidth;

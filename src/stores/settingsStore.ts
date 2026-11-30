@@ -288,6 +288,7 @@ export type Settings = {
       ["drum-clap"]: string | null;
     };
     borderWidth: number;
+    holdBodyWidth: number;
     arrows: {
       rounding: number;
       thickness: number;
@@ -635,6 +636,7 @@ export const defaultSettings: Settings = {
       ["drum-clap"]: null,
     },
     borderWidth: 0,
+    holdBodyWidth: 1,
     arrows: {
       thickness: 0.9,
       rounding: 0.65,
