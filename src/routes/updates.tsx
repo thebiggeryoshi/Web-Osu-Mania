@@ -14,15 +14,62 @@ export interface UpdateEntry {
   }[];
 }
 
+const localUpdates: UpdateEntry[] = [
+  {
+    date: "2026-11-29",
+    items: [
+      {
+        type: "addition",
+        text: "Added a Note Interpolation toggle in General settings (off by default). When enabled, note positions are smoothly interpolated using performance.now() synced to audio playback, which is most noticeable on lower refresh rate displays.",
+      },
+      {
+        type: "addition",
+        text: "Added a Hold Body Width slider in Skin settings (10%–100%) to customize the width/thickness of hold note (LN) bodies across all note styles while keeping hold heads full width.",
+      },
+    ],
+  },
+];
+
+function mergeUpdates(
+  local: UpdateEntry[],
+  upstream: UpdateEntry[],
+): UpdateEntry[] {
+  const byDate = new Map<string, UpdateEntry["items"]>();
+
+  for (const entry of [...local, ...upstream]) {
+    const existing = byDate.get(entry.date);
+    if (existing) {
+      existing.push(...entry.items);
+    } else {
+      byDate.set(entry.date, [...entry.items]);
+    }
+  }
+
+  return Array.from(byDate.entries())
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([date, items]) => ({ date, items }));
+}
+
 export const Route = createFileRoute("/updates")({
   loader: async () => {
-    const res = await fetch(
-      "https://gist.githubusercontent.com/HecticKiwi/fdc93e7b5043bf82f5607e0f70354b9a/raw",
-    );
+    let upstreamUpdates: UpdateEntry[] = [];
 
-    const updates = (await res.json()) as UpdateEntry[];
+    try {
+      const res = await fetch(
+        "https://gist.githubusercontent.com/HecticKiwi/fdc93e7b5043bf82f5607e0f70354b9a/raw",
+      );
 
-    return updates;
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          upstreamUpdates = data as UpdateEntry[];
+        }
+      }
+    } catch {
+      // Fall back to local updates if the upstream changelog cannot be fetched
+    }
+
+    return mergeUpdates(localUpdates, upstreamUpdates);
   },
   headers: () => ({
     "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
